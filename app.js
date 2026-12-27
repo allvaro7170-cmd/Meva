@@ -1,9 +1,9 @@
 var videosBase = [
-  { id: 1, tipo: 'paravoce', autor: '@universo.meva', verif: true, pais: 'Brasil', topico: 'Universo', desc: 'Nebulosas e estrelas vistas do espaco #universo', legenda: 'O universo guarda bilhoes de galaxias...', musica: 'Cosmos Ambient - MEVA', likes: 1420, views: '245,1 mil', url: 'https://mixkit.co' },
-  { id: 2, tipo: 'live', autor: '@tokyo.live', verif: true, pais: 'Japao', topico: 'Geral', desc: 'AO VIVO: Ruas iluminadas de Toquio agora #japao #live', legenda: 'Transmissao ao vivo direto de Toquio!', musica: 'Tokyo Night Beat', likes: 3890, views: '89,4 mil', url: 'https://mixkit.co' },
-  { id: 3, tipo: 'paravoce', autor: '@oceano.livre', verif: false, pais: 'Australia', topico: 'Natureza', desc: 'Ondas cristalinas em camera lenta #natureza #praia', legenda: 'A forca calma das ondas no oceano.', musica: 'Som do Mar - MEVA', likes: 980, views: '42,3 mil', url: 'https://mixkit.co' },
-  { id: 4, tipo: 'live', autor: '@tech.games', verif: true, pais: 'Alemanha', topico: 'Games', desc: 'AO VIVO: Programacao e games em tempo real #games #tech', legenda: 'Construindo o futuro linha por linha.', musica: 'Cyber Synth - MEVA', likes: 2510, views: '112,0 mil', url: 'https://mixkit.co' },
-  { id: 5, tipo: 'paravoce', autor: '@aurora.norte', verif: true, pais: 'Islandia', topico: 'Natureza', desc: 'Aurora boreal dancando no ceu gelado #ciencia #aurora', legenda: 'Luzes verdes naturais no polo norte.', musica: 'Aurora Sky - MEVA', likes: 5120, views: '510,8 mil', url: 'https://mixkit.co' }
+  { id: 1, tipo: 'paravoce', autor: '@universo.meva', verif: true, pais: 'Brasil', topico: 'Universo', desc: 'Aventura e descobertas incriveis #ciencia #mundo', legenda: 'Explorando novos horizontes todos os dias!', musica: 'Cosmos Ambient - MEVA', likes: 1420, views: '245,1 mil', url: 'https://googleapis.com' },
+  { id: 2, tipo: 'live', autor: '@tokyo.live', verif: true, pais: 'Japao', topico: 'Geral', desc: 'AO VIVO: Acao e tecnologia em tempo real #live #tech', legenda: 'Transmissao ao vivo direto na MEVA!', musica: 'Tokyo Night Beat', likes: 3890, views: '89,4 mil', url: 'https://googleapis.com' },
+  { id: 3, tipo: 'paravoce', autor: '@oceano.livre', verif: false, pais: 'Australia', topico: 'Natureza', desc: 'Diversao e momentos leves ao ar livre #natureza #alegria', legenda: 'Momentos incriveis registrados na MEVA.', musica: 'Som do Mar - MEVA', likes: 980, views: '42,3 mil', url: 'https://googleapis.com' },
+  { id: 4, tipo: 'live', autor: '@tech.games', verif: true, pais: 'Alemanha', topico: 'Games', desc: 'AO VIVO: Games, velocidade e adrenalina #games #tech', legenda: 'Acelerando no maximo em tempo real!', musica: 'Cyber Synth - MEVA', likes: 2510, views: '112,0 mil', url: 'https://googleapis.com' },
+  { id: 5, tipo: 'paravoce', autor: '@aurora.norte', verif: true, pais: 'Islandia', topico: 'Natureza', desc: 'Historias epicas e animacao em alta definicao #cinema #arte', legenda: 'Qualidade maxima direto no seu celular.', musica: 'Aurora Sky - MEVA', likes: 5120, views: '510,8 mil', url: 'https://googleapis.com' }
 ];
 
 var efeitosLista = [
@@ -60,7 +60,7 @@ function renderFeed(listaCustom) {
     var reposted = reposts.indexOf(v.id) !== -1;
     var seg = seguindo.indexOf(v.autor) !== -1;
     return '<div class="slide" data-id="' + v.id + '">' +
-      '<video src="' + v.url + '" preload="metadata" playsinline loop muted onclick="this.muted=!this.muted" ontimeupdate="atualizarBarra(this)"></video>' +
+      '<video src="' + v.url + '" autoplay preload="auto" playsinline loop muted onclick="this.muted=!this.muted" ontimeupdate="atualizarBarra(this)"></video>' +
       '<div class="watermark"><img src="logo.jpg" onerror="this.style.display=\'none\'" />MEVA • ' + v.autor + '</div>' +
       (v.legenda ? '<div class="caption-cc">' + v.legenda + '</div>' : '') +
       '<div class="video-info">' +
@@ -239,7 +239,7 @@ function publicarVideo() {
     musica: document.getElementById('pubMusica').value.trim() || 'Som Original - MEVA',
     likes: 1,
     views: '1 visualizacao',
-    url: videoGaleriaUrl || 'https://mixkit.co'
+    url: videoGaleriaUrl || 'https://googleapis.com'
   };
   var lista = carregarDados('meva_videos_user', []);
   lista.unshift(novo);
@@ -248,7 +248,8 @@ function publicarVideo() {
   alert('Publicado com sucesso na MEVA!');
   trocarTela('screenFeed', document.getElementById('navFeed'));
   renderFeed();
-}function abrirModal(tipo, extra) {
+}
+function abrirModal(tipo, extra) {
   var m = document.getElementById('globalModal');
   var b = document.getElementById('globalModalBody');
   m.style.display = 'flex';
@@ -332,4 +333,3 @@ function apagarConta() { localStorage.clear(); alert('Dados apagados (LGPD).'); 
 
 renderFeed();
 renderEfeitos();
-
