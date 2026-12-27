@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="MEVA - Plataforma global de videos curtos, lives e descobertas." />
+  <title>MEVA - Videos Curtos e Lives</title>
+  <link rel="icon" href="logo.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <section id="screenFeed" class="screen active">
+    <div class="feed-top">
+      <div class="feed-tabs">
+        <span id="tabSeguindo" class="feed-tab" onclick="filtrarTopo('seguindo')">Seguindo</span>
+        <span id="tabParaVoce" class="feed-tab active" onclick="filtrarTopo('paravoce')">Para Voce</span>
+        <span id="tabAoVivo" class="feed-tab" onclick="filtrarTopo('live')">Ao Vivo</span>
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" onclick="filtrarOrdem('mundo', this)">Mundo Todo</button>
+        <button class="pill" onclick="filtrarOrdem('recentes', this)">Recentes</button>
+        <button class="pill" onclick="filtrarOrdem('antigos', this)">Antigos</button>
+      </div>
+    </div>
+    <div id="feedScroll" class="feed-scroll" onscroll="gerenciarReproducao()"></div>
+  </section>
+
+  <section id="screenSearch" class="screen">
+    <h2 style="margin-bottom:10px;color:var(--accent);">Descobrir na MEVA</h2>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <input id="searchBox" class="input" style="margin:0;" placeholder="Buscar videos, assuntos ou @pessoas..." oninput="pesquisarTudo()" />
+      <button class="btn" onclick="pesquisarTudo()">Buscar</button>
+    </div>
+    <div id="searchResults"></div>
+    <h3 style="font-size:14px;margin:10px 0 6px;">Topicos</h3>
+    <div class="topics-grid">
+      <div class="topic-card" style="background:#0284c7;" onclick="buscarTopico('Musica')">Musica</div>
+      <div class="topic-card" style="background:#e11d48;" onclick="buscarTopico('Danca')">Danca</div>
+      <div class="topic-card" style="background:#d97706;" onclick="buscarTopico('Comedia')">Comedia</div>
+      <div class="topic-card" style="background:#059669;" onclick="buscarTopico('Esportes')">Esportes</div>
+      <div class="topic-card" style="background:#ea580c;" onclick="buscarTopico('Culinaria')">Culinaria</div>
+      <div class="topic-card" style="background:#7c3aed;" onclick="buscarTopico('Games')">Games</div>
+    </div>
+    <h3 style="font-size:14px;margin-bottom:8px;">Perguntas que as pessoas fazem</h3>
+    <div class="card" style="font-size:13px;line-height:1.9;">
+      <div style="cursor:pointer;" onclick="abrirModal('verificado')">Como ganhar o Selo Verificado MEVA?</div>
+      <div style="cursor:pointer;" onclick="buscarTopico('Universo')">Curiosidades do Universo e Ciencia</div>
+      <div style="cursor:pointer;" onclick="buscarTopico('Natureza')">Lugares incriveis ao redor do mundo</div>
+    </div>
+  </section>
+
+  <section id="screenCreate" class="screen">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 style="color:var(--accent);">Criar na MEVA</h2>
+      <button class="btn-sec" onclick="ligarCamera()">Ligar Camera</button>
+    </div>
+    <div class="cam-box">
+      <video id="camPreview" autoplay playsinline muted></video>
+      <div id="fxOverlay" style="position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:64px;"></div>
+      <div id="timerBadge" style="position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.6);padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800;">1x - Normal</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+      <button class="btn-sec" onclick="alternarVelocidade()">Velocidade</button>
+      <button class="btn-sec" onclick="iniciarTimer()">Timer 3s</button>
+      <label class="btn-sec" style="cursor:pointer;">
+        Galeria (Video)
+        <input id="videoFile" type="file" accept="video/*" style="display:none;" onchange="carregarVideoGaleria(this)" />
+      </label>
+      <button class="btn-sec" onclick="abrirModal('criarEfeito')">+ Criar Efeito</button>
+    </div>
+    <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Efeitos do Meva</div>
+    <div id="effectsRow" class="effects-row"></div>
+    <div class="card" style="margin-top:10px;">
+      <input id="pubDesc" class="input" placeholder="Descricao do video" />
+      <input id="pubMusica" class="input" placeholder="Nome da musica" value="Som Original - MEVA" />
+      <input id="pubLegenda" class="input" placeholder="Legenda automatica na tela (opcional)" />
+      <select id="pubTopico" class="input">
+        <option value="Geral">Topico: Geral / Mundo Todo</option>
+        <option value="Musica">Musica</option>
+        <option value="Danca">Danca</option>
+        <option value="Comedia">Comedia</option>
+        <option value="Esportes">Esportes</option>
+        <option value="Culinaria">Culinaria</option>
+        <option value="Games">Games</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:10px;">
+        <input id="pubLiveCheck" type="checkbox" /> Publicar como Transmissao Ao Vivo (Live)
+      </label>
+      <button class="btn" style="width:100%;" onclick="publicarVideo()">Publicar Agora na MEVA</button>
+    </div>
+  </section>
+  <section id="screenInbox" class="screen">
+    <h2 style="margin-bottom:10px;color:var(--accent);">Caixa de Entrada</h2>
+    <div class="card">
+      <strong>Notificacoes e Respostas do Suporte</strong>
+      <div id="inboxList" style="margin-top:10px;font-size:13px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <div class="card">
+      <strong>Enviar Mensagem Direta</strong>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <input id="dmUser" class="input" style="margin:0;" placeholder="@usuario" />
+        <input id="dmText" class="input" style="margin:0;" placeholder="Mensagem..." />
+        <button class="btn" onclick="enviarDM()">Enviar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenProfile" class="screen">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong id="profHandle">@criador.meva</strong>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-sec" onclick="compartilharApp()">Compartilhar</button>
+        <button class="btn-sec" onclick="abrirModal('config')">Config</button>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <div class="story-ring" onclick="verOuPostarStory()">
+        <img id="profAvatar" src="logo.jpg" alt="Perfil" />
+      </div>
+      <div style="font-size:11px;color:var(--accent);margin-bottom:6px;cursor:pointer;" onclick="postarStory()">+ Adicionar Story</div>
+      <h3 id="profName">Criador MEVA <span id="profVerif" class="badge-verif" style="display:none;">V</span></h3>
+      <p id="profBio" style="font-size:12px;color:var(--muted);margin:4px 0;">Bem-vindo ao meu perfil oficial na MEVA!</p>
+      <a id="profLink" href="#" target="_blank" style="font-size:12px;color:var(--accent);display:block;margin-bottom:8px;"></a>
+    </div>
+    <div class="stats-row">
+      <div><strong id="statSeguindo">12</strong><div style="font-size:11px;color:var(--muted);">Seguindo</div></div>
+      <div><strong id="statSeguidores">148</strong><div style="font-size:11px;color:var(--muted);">Seguidores</div></div>
+      <div><strong id="statCurtidas">1.420</strong><div style="font-size:11px;color:var(--muted);">Curtidas</div></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;">
+      <button class="btn-sec" onclick="abrirModal('editarPerfil')">Editar Perfil</button>
+      <button class="btn-sec" onclick="abrirModal('verificado')">Selo Verificado</button>
+    </div>
+    <div style="display:flex;border-bottom:1px solid var(--border);margin-bottom:8px;">
+      <button id="subTabVideos" class="feed-tab active" style="flex:1;background:none;border:none;padding:8px;" onclick="mudarSubPerfil('videos')">Videos</button>
+      <button id="subTabReposts" class="feed-tab" style="flex:1;background:none;border:none;padding:8px;" onclick="mudarSubPerfil('reposts')">Republicados</button>
+    </div>
+    <div id="profileVideosGrid" class="videos-grid"></div>
+  </section>
+
+  <nav class="bottom-nav">
+    <button id="navFeed" class="nav-item active" onclick="trocarTela('screenFeed', this)"><span>Inicio</span></button>
+    <button id="navSearch" class="nav-item" onclick="trocarTela('screenSearch', this)"><span>Pesquisar</span></button>
+    <button class="nav-plus" onclick="trocarTela('screenCreate', this)">+</button>
+    <button id="navInbox" class="nav-item" onclick="trocarTela('screenInbox', this)"><span>Caixa</span></button>
+    <button id="navProfile" class="nav-item" onclick="trocarTela('screenProfile', this)"><span>Perfil</span></button>
+  </nav>
+
+  <div id="globalModal" class="modal" onclick="if(event.target===this)fecharModal()">
+    <div id="globalModalBody" class="modal-sheet"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
