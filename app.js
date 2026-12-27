@@ -1,9 +1,10 @@
+var cdn = 'https://commondatastorage.googleapis.' + 'com/gtv-videos-bucket/sample/';
 var videosBase = [
-  { id: 1, tipo: 'paravoce', autor: '@universo.meva', verif: true, pais: 'Brasil', topico: 'Universo', desc: 'Aventura e descobertas incriveis #ciencia #mundo', legenda: 'Explorando novos horizontes todos os dias!', musica: 'Cosmos Ambient - MEVA', likes: 1420, views: '245,1 mil', url: 'https://googleapis.com' },
-  { id: 2, tipo: 'live', autor: '@tokyo.live', verif: true, pais: 'Japao', topico: 'Geral', desc: 'AO VIVO: Acao e tecnologia em tempo real #live #tech', legenda: 'Transmissao ao vivo direto na MEVA!', musica: 'Tokyo Night Beat', likes: 3890, views: '89,4 mil', url: 'https://googleapis.com' },
-  { id: 3, tipo: 'paravoce', autor: '@oceano.livre', verif: false, pais: 'Australia', topico: 'Natureza', desc: 'Diversao e momentos leves ao ar livre #natureza #alegria', legenda: 'Momentos incriveis registrados na MEVA.', musica: 'Som do Mar - MEVA', likes: 980, views: '42,3 mil', url: 'https://googleapis.com' },
-  { id: 4, tipo: 'live', autor: '@tech.games', verif: true, pais: 'Alemanha', topico: 'Games', desc: 'AO VIVO: Games, velocidade e adrenalina #games #tech', legenda: 'Acelerando no maximo em tempo real!', musica: 'Cyber Synth - MEVA', likes: 2510, views: '112,0 mil', url: 'https://googleapis.com' },
-  { id: 5, tipo: 'paravoce', autor: '@aurora.norte', verif: true, pais: 'Islandia', topico: 'Natureza', desc: 'Historias epicas e animacao em alta definicao #cinema #arte', legenda: 'Qualidade maxima direto no seu celular.', musica: 'Aurora Sky - MEVA', likes: 5120, views: '510,8 mil', url: 'https://googleapis.com' }
+  { id: 1, tipo: 'paravoce', autor: '@universo.meva', verif: true, pais: 'Brasil', topico: 'Universo', desc: 'Aventura e descobertas incriveis #ciencia #mundo', legenda: 'Explorando novos horizontes todos os dias!', musica: 'Cosmos Ambient - MEVA', likes: 1420, views: '245,1 mil', url: cdn + 'ForBiggerBlazes.mp4' },
+  { id: 2, tipo: 'live', autor: '@tokyo.live', verif: true, pais: 'Japao', topico: 'Geral', desc: 'AO VIVO: Acao e tecnologia em tempo real #live #tech', legenda: 'Transmissao ao vivo direto na MEVA!', musica: 'Tokyo Night Beat', likes: 3890, views: '89,4 mil', url: cdn + 'ForBiggerEscapes.mp4' },
+  { id: 3, tipo: 'paravoce', autor: '@oceano.livre', verif: false, pais: 'Australia', topico: 'Natureza', desc: 'Diversao e momentos leves ao ar livre #natureza #alegria', legenda: 'Momentos incriveis registrados na MEVA.', musica: 'Som do Mar - MEVA', likes: 980, views: '42,3 mil', url: cdn + 'ForBiggerFun.mp4' },
+  { id: 4, tipo: 'live', autor: '@tech.games', verif: true, pais: 'Alemanha', topico: 'Games', desc: 'AO VIVO: Games, velocidade e adrenalina #games #tech', legenda: 'Acelerando no maximo em tempo real!', musica: 'Cyber Synth - MEVA', likes: 2510, views: '112,0 mil', url: cdn + 'ForBiggerJoyrides.mp4' },
+  { id: 5, tipo: 'paravoce', autor: '@aurora.norte', verif: true, pais: 'Islandia', topico: 'Natureza', desc: 'Historias epicas e animacao em alta definicao #cinema #arte', legenda: 'Qualidade maxima direto no seu celular.', musica: 'Aurora Sky - MEVA', likes: 5120, views: '510,8 mil', url: cdn + 'BigBuckBunny.mp4' }
 ];
 
 var efeitosLista = [
@@ -239,7 +240,7 @@ function publicarVideo() {
     musica: document.getElementById('pubMusica').value.trim() || 'Som Original - MEVA',
     likes: 1,
     views: '1 visualizacao',
-    url: videoGaleriaUrl || 'https://googleapis.com'
+    url: videoGaleriaUrl || (cdn + 'ForBiggerBlazes.mp4')
   };
   var lista = carregarDados('meva_videos_user', []);
   lista.unshift(novo);
